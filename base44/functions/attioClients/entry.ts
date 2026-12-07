@@ -67,7 +67,7 @@ async function companiesById(key, ids) {
   return map;
 }
 
-export default async function (req: Request): Promise<Response> {
+export default async function (req) {
   try {
     const base44 = createClientFromRequest(req);
     const user = await base44.auth.me().catch((e) => (e.status === 401 ? null : Promise.reject(e)));
@@ -84,13 +84,13 @@ export default async function (req: Request): Promise<Response> {
     ]);
 
     const slug = self?.workspace_slug || null;
-    const memberName: Record<string, string> = {};
+    const memberName = {};
     for (const m of members?.data || []) {
       memberName[m.id?.workspace_member_id] = [m.first_name, m.last_name].filter(Boolean).join(' ') || m.email_address;
     }
 
-    const byCompany: Record<string, any> = {};
-    const row = (id: string) => (byCompany[id] ||= { id });
+    const byCompany = {};
+    const row = (id) => (byCompany[id] ||= { id });
 
     for (const e of tracker) {
       const v = e.entry_values || {};
@@ -115,7 +115,7 @@ export default async function (req: Request): Promise<Response> {
 
     const companies = await companiesById(key, Object.keys(byCompany));
 
-    const clients = Object.values(byCompany).map((r: any) => {
+    const clients = Object.values(byCompany).map((r) => {
       const co = companies[r.id];
       const vals = co?.values || {};
       const companyStatus = optionTitle(vals.status);
@@ -131,11 +131,11 @@ export default async function (req: Request): Promise<Response> {
         ownerName: r.ownerName || r.csmName || null,
         attioUrl: slug ? `https://app.attio.com/${slug}/company/${r.id}/overview` : null,
       };
-    }).sort((a: any, b: any) => a.name.localeCompare(b.name));
+    }).sort((a, b) => a.name.localeCompare(b.name));
 
     return Response.json({ fetchedAt: new Date().toISOString(), clients });
   } catch (error) {
-    const status = (error as any)?.status === 401 || (error as any)?.status === 403 ? 502 : 500;
-    return Response.json({ error: (error as Error).message }, { status });
+    const status = error?.status === 401 || error?.status === 403 ? 502 : 500;
+    return Response.json({ error: error.message }, { status });
   }
 }
