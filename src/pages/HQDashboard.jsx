@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { base44 } from '@/api/base44Client';
-import { format, isToday, differenceInDays, addDays, parseISO } from 'date-fns';
+import { format, differenceInDays, addDays, parseISO } from 'date-fns';
 import { RefreshCw, Plus, Clock, Bug, Users, ArrowRight } from 'lucide-react';
 import WhosOutWidget from '@/components/leave/WhosOutWidget';
 import { PRIORITY_STYLES, getAllAssignees } from '@/components/requests/requestStyles';
