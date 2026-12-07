@@ -4,7 +4,7 @@ import { loadAttioClients } from '@/lib/attioClients';
 import { Clock, Play, Square, Pause, ChevronDown } from 'lucide-react';
 import TaskPresetSelect from './TaskPresetSelect';
 
-const TEAM_MEMBERS = ['Chris', 'Elena', 'George', 'Martinique', 'Sreeja', 'Ramesh', 'Eleanor', 'Dickie'];
+const TEAM_MEMBERS = ['Chris', 'Elena', 'George', 'Martinique'];
 const CATEGORIES = [
   'Sales & Outbound', 'Customer Success & Onboarding', 'Marketing & Content',
   'Operations & Admin', 'Product & Tech', 'Finance', 'Strategy & Planning', 'Other',

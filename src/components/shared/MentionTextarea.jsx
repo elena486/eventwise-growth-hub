@@ -17,13 +17,10 @@ import React, { useState, useRef, useEffect, useCallback } from 'react';
 // ─── Team members ──────────────────────────────────────────────────────────────
 const TEAM = [
   { name: 'Chris',      lastName: 'Carter',      role: 'CEO',             email: 'chris@eventwise.com',       color: '#7C3AED' },
-  { name: 'Elena',      lastName: 'Brouckaert',  role: 'Marketing',       email: 'elena@eventwise.com',       color: '#0891B2' },
+  { name: 'Elena',      lastName: 'Brouckaert',  role: 'Marketing & Ops', email: 'elena@eventwise.com',       color: '#0891B2' },
   { name: 'Martinique', lastName: '',            role: 'Customer Success', email: 'martinique@eventwise.com',  color: '#059669' },
   { name: 'George',     lastName: '',            role: 'SDR',             email: 'george@eventwise.com',      color: '#D97706' },
-  { name: 'Ramesh',     lastName: '',            role: 'Sales',           email: 'ramesh@eventwise.com',      color: '#DC2626' },
-  { name: 'Sreeja',     lastName: '',            role: 'QA',              email: 'sreeja@eventwise.com',      color: '#9333EA' },
   { name: 'David',      lastName: '',            role: 'Operations',      email: 'david@eventwise.com',       color: '#2563EB' },
-  { name: 'Dickie',     lastName: '',            role: '',                email: '',                         color: '#14B8A6' },
 ];
 const TEAM_NAMES = TEAM.map(t => t.name);
 
