@@ -5,6 +5,7 @@
  */
 import React, { useState, useEffect, useRef } from 'react';
 import { base44 } from '@/api/base44Client';
+import { loadAttioClients } from '@/lib/attioClients';
 import { Clock, Play, Square, Pause } from 'lucide-react';
 import TaskPresetSelect from './TaskPresetSelect';
 import TaskPicker from './TaskPicker';
@@ -78,7 +79,7 @@ export default function NavTimer({ onStopAndLog, onLogTime }) {
         }
       }
     }).catch(() => {});
-    base44.entities.Client.list().then(c => setClients(c)).catch(() => {});
+    loadAttioClients().then(c => setClients(c)).catch(() => {});
   }, []);
 
   // Sync local fields from shared state when timer is active

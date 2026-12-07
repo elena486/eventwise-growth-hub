@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { base44 } from '@/api/base44Client';
+import { loadAttioClients } from '@/lib/attioClients';
 import { Clock, Play, Square, Pause, ChevronDown } from 'lucide-react';
 import TaskPresetSelect from './TaskPresetSelect';
 
@@ -52,7 +53,7 @@ export default function FloatingTimer({ onStopAndLog }) {
         if (TEAM_MEMBERS.includes(first)) setTeamMember(first);
       }
     }).catch(() => {});
-    base44.entities.Client.list().then(c => setClients(c)).catch(() => {});
+    loadAttioClients().then(c => setClients(c)).catch(() => {});
   }, []);
 
   // Load running/paused timer

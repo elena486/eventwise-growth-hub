@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { base44 } from '@/api/base44Client';
+import { loadAttioClients } from '@/lib/attioClients';
 import { format } from 'date-fns';
 import { X, Play, Square, Pause, Clock } from 'lucide-react';
 import TranscriptField from './TranscriptField';
@@ -105,7 +106,7 @@ export default function LogTimeSidebar({ triggerOpen, onTriggerConsumed }) {
         }
       }
     }).catch(() => {});
-    base44.entities.Client.list().then(c => setClients(c)).catch(() => {});
+    loadAttioClients().then(c => setClients(c)).catch(() => {});
   }, []);
 
   // Sync from shared state when timer is active

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { base44 } from '@/api/base44Client';
+import { loadAttioClients } from '@/lib/attioClients';
 import { CATEGORY_LABELS } from './categoryColors';
 import TaskPresetSelect from './TaskPresetSelect';
 import TaskPicker from './TaskPicker';
@@ -40,7 +41,7 @@ export default function QuickEntryModal({ open, onClose, onSaved, initial }) {
         if (TEAM_MEMBERS.includes(first)) setTeamMember(first);
       }
     }).catch(() => {});
-    base44.entities.Client.list().then(c => setClients(c)).catch(() => {});
+    loadAttioClients().then(c => setClients(c)).catch(() => {});
 
     if (initial) {
       const h = Math.floor((initial.durationMinutes || 0) / 60);

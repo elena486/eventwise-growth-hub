@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { base44 } from '@/api/base44Client';
+import { loadAttioClients } from '@/lib/attioClients';
 import { format, parseISO, startOfWeek, endOfWeek, isWithinInterval, isToday, isYesterday } from 'date-fns';
 import { Play, Square, Pause, Link, MoreVertical, RotateCw, Copy, Pencil, Trash2, CalendarDays, List, Calendar } from 'lucide-react';
 import TranscriptField from './TranscriptField';
@@ -170,7 +171,7 @@ export default function LogTime({ onLogged }) {
         }
       }
     }).catch(() => {});
-    base44.entities.Client.list().then(c => setClients(c)).catch(() => {});
+    loadAttioClients().then(c => setClients(c)).catch(() => {});
     loadEntries();
   }, []);
 

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { base44 } from '@/api/base44Client';
+import { loadAttioClients } from '@/lib/attioClients';
 import { addRecentlyViewed } from '@/utils/recentlyViewed';
 import { format, differenceInDays, isThisMonth } from 'date-fns';
 import { Plus, Trash2, Check, X } from 'lucide-react';
@@ -42,7 +43,7 @@ export default function BugTracker({ focusBugId, onFocusConsumed }) {
   const load = async () => {
     const [b, c] = await Promise.all([
       base44.entities.Bug.list('-created_date', 500),
-      base44.entities.Client.list(),
+      loadAttioClients(),
     ]);
     setBugs(b);
     setClients(c);

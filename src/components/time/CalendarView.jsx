@@ -5,6 +5,7 @@
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { format, addDays, parseISO, startOfMonth, endOfMonth, startOfWeek, eachDayOfInterval, isSameMonth, isToday } from 'date-fns';
 import { base44 } from '@/api/base44Client';
+import { loadAttioClients } from '@/lib/attioClients';
 import { CATEGORY_COLORS, CATEGORY_LABELS } from './categoryColors';
 import TaskPresetSelect from './TaskPresetSelect';
 import LeadSelect from './LeadSelect';
@@ -384,7 +385,7 @@ export default function CalendarView({ entries, weekStart, rangeStart, rangeEnd,
   const [drillDay, setDrillDay] = useState(null); // for month-grid drill-in
   const [detailEntry, setDetailEntry] = useState(null);
 
-  useEffect(() => { base44.entities.Client.list().then(setClients).catch(() => {}); }, []);
+  useEffect(() => { loadAttioClients().then(setClients).catch(() => {}); }, []);
 
   const entriesByDate = useMemo(() => {
     const map = {};
