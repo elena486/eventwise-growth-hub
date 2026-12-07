@@ -1,26 +1,17 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useAuth } from '@/lib/AuthContext';
-import Pipeline from './Pipeline';
 import HQDashboard from './HQDashboard';
 import ProposalGeneratorInner from '@/components/proposal/ProposalGeneratorInner';
-import Clients from './Clients';
-import Onboarding from './Onboarding';
-import HealthRenewals from './HealthRenewals';
-import Renewals from './Renewals';
 import BugTracker from '@/components/bugs/BugTracker';
-import Deals from './Deals';
-import Sprints from './Sprints';
-import Marketing from './Marketing';
 import Handbook from './Handbook';
 import RequestBoard from '@/components/requests/RequestBoard';
-import SubmitRequestForm from '@/components/requests/SubmitRequestForm';
-import WeeklyReport from './WeeklyReport';
 import SalesAssets from './SalesAssets';
-import MQLTracker from './MQLTracker';
-import OutreachAnalytics from './OutreachAnalytics';
-import DemoFormResponses from './DemoFormResponses';
 import Competitors from './Competitors';
+import ClientOverview from './ClientOverview';
+import CsOnboarding from './CsOnboarding';
+import ClientGuides from './ClientGuides';
+import Archive from './Archive';
 import DecisionLog from './DecisionLog';
 import TimeCapacity from './TimeCapacity';
 import LinkSpace from './LinkSpace';
@@ -28,8 +19,6 @@ import ChangelogAdmin from './ChangelogAdmin';
 import ChangelogView from './ChangelogView';
 import HubActivity from './HubActivity';
 import { LOGO_BLACK, LOGO_WHITE } from '@/lib/proposalData';
-import ClientDetailPanel from '@/components/clients/ClientDetailPanel';
-import ClientFullPanel from '@/components/clients/ClientFullPanel';
 import { useDarkMode } from '@/hooks/useDarkMode';
 import useAutoRefresh from '@/hooks/useAutoRefresh';
 import AutoRefreshToast from '@/components/AutoRefreshToast';
@@ -46,51 +35,35 @@ import NavTimer from '@/components/time/NavTimer';
 import LogTimeSidebar from '@/components/time/LogTimeSidebar';
 import PasswordModal from '@/components/activity/PasswordModal';
 import Leave from './Leave';
-import SuggestedTasks from './SuggestedTasks';
 import WhosOutBanner from '@/components/leave/WhosOutBanner';
 import UpdateBanner from '@/components/UpdateBanner';
 
 const GROUPS = [
-  { id: 'sales', label: 'Sales', tabs: [
-    { id: 'pipeline', label: 'Pipeline' },
-    { id: 'proposal', label: 'Proposal' },
-    { id: 'deals', label: 'Deals' },
-    { id: 'assets', label: 'Assets' },
-    { id: 'outreach', label: 'Outreach Analytics' },
-    { id: 'demo-responses', label: 'Demo Responses' },
+  { id: 'team', label: 'Team', tabs: [
+    { id: 'team-board', label: 'To-dos' },
+    { id: 'leave', label: 'Time off' },
+    { id: 'links', label: 'Links' },
   ]},
-  { id: 'cs', label: 'Customer Success', tabs: [
-    { id: 'clients', label: 'Clients' },
-    { id: 'onboarding', label: 'Onboarding' },
-    { id: 'health', label: 'Health' },
-    { id: 'renewals', label: 'Renewals' },
-    { id: 'bugs', label: 'Bug Tracker' },
-  ]},
-  { id: 'ops', label: 'Operations', tabs: [
-    { id: 'team-board', label: "Team To Do's" },
-    { id: 'suggested-tasks', label: 'Suggested Tasks' },
-    { id: 'submit-request', label: 'Submit a Request' },
-    { id: 'weekly-report', label: 'Weekly Report' },
-    { id: 'sprints', label: 'Sprints' },
-    { id: 'leave', label: 'Time Off & Availability' },
-    { id: 'competitors', label: 'Competitors' },
-    { id: 'decision-log', label: 'Decision Log' },
-  ]},
-  { id: 'time', label: 'Time & Capacity', tabs: [
+  { id: 'time', label: 'Time', tabs: [
     { id: 'time-log', label: 'Today' },
-    { id: 'time-timesheet', label: 'My History' },
-    { id: 'time-overview', label: 'Team Overview' },
-    { id: 'time-templates', label: 'Task Templates' },
+    { id: 'time-timesheet', label: 'My history' },
+    { id: 'time-overview', label: 'Team overview' },
+    { id: 'time-templates', label: 'Task templates' },
   ]},
-  { id: 'links', label: '🔗 Links', tabs: [
-    { id: 'links', label: 'Link Space' },
+  { id: 'sales', label: 'Sales & marketing', tabs: [
+    { id: 'assets', label: 'Sales assets' },
+    { id: 'competitors', label: 'Competitors' },
+    { id: 'proposal', label: 'Proposal generator' },
   ]},
-  { id: 'marketing', label: 'Marketing', tabs: [
-    { id: 'marketing', label: 'Marketing' },
-    { id: 'mql', label: 'MQL Tracker' },
+  { id: 'cs', label: 'Customer success', tabs: [
+    { id: 'cs-overview', label: 'Client overview' },
+    { id: 'onboarding', label: 'Onboarding' },
+    { id: 'bugs', label: 'Issues & bugs' },
+    { id: 'client-guides', label: 'Client guides' },
   ]},
-  { id: 'handbook', label: 'Eventwise Wiki', tabs: [
-    { id: 'handbook', label: 'Eventwise Wiki' },
+  { id: 'handbook', label: 'Wiki', tabs: [
+    { id: 'handbook', label: 'Wiki' },
+    { id: 'decision-log', label: 'Decision log' },
   ]},
 ];
 
@@ -245,22 +218,7 @@ export default function AppShell() {
 
   const [teamBoardRefresh, setTeamBoardRefresh] = useState(0);
 
-  // Fetch pending suggested tasks count for Elena's nav badge
   const isElenaUser = (user?.email || '').toLowerCase().includes('elena');
-  useEffect(() => {
-    if (!isElenaUser) return;
-    const fetchCount = async () => {
-      try {
-        const count = await base44.entities.SuggestedTask.count({ status: 'Pending review' });
-        setSuggestedTasksCount(typeof count === 'number' ? count : 0);
-      } catch {}
-    };
-    fetchCount();
-    const handler = () => fetchCount();
-    window.addEventListener('suggested-tasks-changed', handler);
-    const interval = setInterval(fetchCount, 60000);
-    return () => { window.removeEventListener('suggested-tasks-changed', handler); clearInterval(interval); };
-  }, [isElenaUser]);
 
   // Keyboard shortcuts
   const { shortcutsModalOpen, setShortcutsModalOpen } = useKeyboardShortcuts({
@@ -322,12 +280,12 @@ export default function AppShell() {
 
   useEffect(() => {
     const allTabs = GROUPS.flatMap(g => g.tabs);
-    const label = allTabs.find(t => t.id === tab)?.label || 'Pipeline';
-    document.title = `${label} — Eventwise Client Hub`;
+    const label = allTabs.find(t => t.id === tab)?.label || (tab === 'archive' ? 'Archive' : 'Home');
+    document.title = `${label} — Eventwise HQ`;
   }, [tab]);
 
   useEffect(() => {
-    const keyMap = { '1': 'pipeline', '2': 'proposal', '3': 'deals', '4': 'clients', '5': 'onboarding', '6': 'health', '7': 'renewals', '8': 'sprints', '9': 'team-board' };
+    const keyMap = { '1': 'team-board', '2': 'time-log', '3': 'assets', '4': 'cs-overview', '5': 'onboarding', '6': 'bugs', '7': 'handbook' };
     const handler = (e) => {
       if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
       if (keyMap[e.key]) setTab(keyMap[e.key]);
@@ -524,6 +482,12 @@ export default function AppShell() {
                       <>
                         <div className="border-t border-[#F0F0F0]" />
                         <button
+                          onClick={() => { setAvatarOpen(false); setTab('archive'); }}
+                          className="w-full flex items-center gap-2 px-4 py-2.5 text-[13px] text-[#374151] hover:bg-[#FAFAFA] transition-colors"
+                        >
+                          Archive (retired tabs)
+                        </button>
+                        <button
                           onClick={() => {
                             setAvatarOpen(false);
                             if (sessionStorage.getItem('hub_insights_unlocked') === '1') {
@@ -591,13 +555,11 @@ export default function AppShell() {
       {/* Content */}
       <div className="flex-1 overflow-hidden flex dark:bg-[#0F0F1A]">
         {tab === 'dashboard' && <HQDashboard user={user} onNavigate={setTab} onRefresh={() => window.dispatchEvent(new Event('hq-refresh'))} />}
-        {tab === 'pipeline' && <Pipeline onProposalHandoff={handleProposalHandoff} onViewDeals={() => setTab('deals')} focusLeadId={searchFocus?.focusType === 'lead' ? searchFocus.focusId : null} onFocusConsumed={() => setSearchFocus(null)} />}
         {tab === 'proposal' && <ProposalGeneratorInner handoff={proposalHandoff} onHandoffConsumed={() => setProposalHandoff(null)} />}
-        {tab === 'clients' && <Clients onViewHealth={handleViewHealth} onViewOnboarding={handleViewOnboarding} onViewDetail={setDetailClient} onOpenFullPanel={(client, allClients) => { setFullPanelClient(client); setFullPanelClients(allClients || []); }} focusClientId={searchFocus?.focusType === 'client' ? searchFocus.focusId : null} onFocusConsumed={() => setSearchFocus(null)} />}
-        {tab === 'onboarding' && <Onboarding focusClientId={focusClientId} />}
-        {tab === 'health' && <HealthRenewals focusClientId={focusClientId} />}
-        {tab === 'renewals' && <Renewals />}
-        {tab === 'deals' && <Deals onRenewalProposal={(data) => { handleProposalHandoff(data); }} onViewClient={(clientId) => { setTab('clients'); }} onNavigate={setTab} focusDealId={searchFocus?.focusType === 'deal' ? searchFocus.focusId : null} onFocusConsumed={() => setSearchFocus(null)} />}
+        {tab === 'cs-overview' && <ClientOverview onNavigate={setTab} />}
+        {tab === 'onboarding' && <CsOnboarding />}
+        {tab === 'client-guides' && <ClientGuides />}
+        {tab === 'archive' && <Archive />}
         {tab === 'team-board' && (
           <div className="flex flex-col w-full" style={{ height: '100%', overflow: 'hidden' }}>
             <div className="px-8 pt-6 shrink-0">
@@ -608,10 +570,6 @@ export default function AppShell() {
             </div>
           </div>
         )}
-        {tab === 'submit-request' && <SubmitRequestForm onSubmitted={() => { setTeamBoardRefresh(n => n + 1); setTab('team-board'); }} />}
-        {tab === 'suggested-tasks' && <SuggestedTasks />}
-        {tab === 'weekly-report' && <WeeklyReport />}
-        {tab === 'sprints' && <Sprints />}
         {tab === 'leave' && <Leave />}
         {tab === 'competitors' && <Competitors focusCompetitorId={searchFocus?.focusType === 'competitor' ? searchFocus.focusId : null} onFocusConsumed={() => setSearchFocus(null)} />}
         {tab === 'decision-log' && <DecisionLog />}
@@ -620,13 +578,9 @@ export default function AppShell() {
         {tab === 'time-overview' && <TimeCapacity subTab="overview" onSubTabChange={(id) => setSearchParams({ tab: id })} />}
         {tab === 'time-templates' && <TimeCapacity subTab="templates" onSubTabChange={(id) => setSearchParams({ tab: id })} />}
         {tab === 'time-activity' && <HubActivity />}
-        {tab === 'marketing' && <Marketing focusContentId={searchFocus?.focusType === 'content' ? searchFocus.focusId : null} onFocusConsumed={() => setSearchFocus(null)} />}
-        {tab === 'mql' && <MQLTracker />}
         {tab === 'handbook' && <Handbook onNavigate={(t) => setTab(t)} focusWikiPage={searchFocus?.focusType === 'wiki' ? { pageId: searchFocus.focusId, sectionId: searchFocus.sectionId } : null} onFocusConsumed={() => setSearchFocus(null)} />}
         {tab === 'bugs' && <BugTracker focusBugId={searchFocus?.focusType === 'bug' ? searchFocus.focusId : null} onFocusConsumed={() => setSearchFocus(null)} />}
         {tab === 'assets' && <SalesAssets focusAssetId={searchFocus?.focusType === 'asset' ? searchFocus.focusId : null} onFocusConsumed={() => setSearchFocus(null)} />}
-        {tab === 'outreach' && <OutreachAnalytics />}
-        {tab === 'demo-responses' && <DemoFormResponses />}
         {tab === 'links' && <LinkSpace user={user} />}
         {tab === 'changelog' && <ChangelogView />}
         {tab === 'changelog-admin' && <ChangelogAdmin />}
@@ -654,13 +608,6 @@ export default function AppShell() {
         <HelpCircle className="w-4 h-4" />
       </button>
 
-      {detailClient && (
-        <ClientDetailPanel
-          client={detailClient}
-          onClose={() => setDetailClient(null)}
-          onUpdated={(updated) => setDetailClient(updated)}
-        />
-      )}
       {showWarning && (
         <AutoRefreshToast countdown={countdown} onRefresh={reload} onDismiss={dismiss} />
       )}
@@ -669,21 +616,6 @@ export default function AppShell() {
           entries={changelogEntries.filter(e => e._unread).slice(0, 3)}
           onClose={() => { setShowFirstVisitModal(false); markAllRead(); }}
           onSeeAll={() => { setShowFirstVisitModal(false); setTab('changelog'); }}
-        />
-      )}
-      {fullPanelClient && (
-        <ClientFullPanel
-          client={fullPanelClient}
-          onClose={() => setFullPanelClient(null)}
-          onUpdated={(updated) => {
-            setFullPanelClient(updated);
-            setFullPanelClients(prev => prev.map(c => c.id === updated.id ? updated : c));
-          }}
-          onDelete={(id) => {
-            setFullPanelClients(prev => prev.filter(c => c.id !== id));
-            setFullPanelClient(null);
-          }}
-          onViewOnboarding={handleViewOnboarding}
         />
       )}
 
