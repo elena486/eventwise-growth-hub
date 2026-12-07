@@ -23,7 +23,14 @@ function getLeads() {
     .catch(() => { _loading = false; return []; });
 }
 
-export default function LeadSelect({ value, onChange, className }) {
+// Sales prospects now live in Attio and the hub pipeline is retired (Dec 2026),
+// so the prospect picker is hidden. Time spent on sales is logged by category.
+export default function LeadSelect() {
+  return null;
+}
+
+// eslint-disable-next-line no-unused-vars
+function LegacyLeadSelect({ value, onChange, className }) {
   const [leads, setLeads] = useState([]);
   const [search, setSearch] = useState('');
   const [open, setOpen] = useState(false);
