@@ -186,12 +186,18 @@ export default function ChecklistView({ record, client, onSave, onGoLive, onClos
 
         {/* Footer */}
         <div className="px-6 py-4 border-t border-ew-border shrink-0 flex items-center justify-between gap-3">
-          <button
-            onClick={() => setConfirmGoLive(true)}
-            className="px-4 py-2 text-sm font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg hover:bg-emerald-100 transition-colors"
-          >
-            Mark as Go-Live →
-          </button>
+          {onGoLive ? (
+            <button
+              onClick={() => setConfirmGoLive(true)}
+              className="px-4 py-2 text-sm font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg hover:bg-emerald-100 transition-colors"
+            >
+              Mark as Go-Live →
+            </button>
+          ) : client.attioUrl ? (
+            <a href={client.attioUrl} target="_blank" rel="noreferrer" className="text-xs font-medium text-[#8403C5] hover:underline">
+              Update onboarding stage in Attio ↗
+            </a>
+          ) : <span />}
           <div className="flex gap-2">
             <button onClick={onClose} className="px-4 py-2 text-sm font-medium text-ew-body hover:bg-ew-bg rounded-lg transition-colors">Cancel</button>
             <button onClick={handleSave} disabled={saving} className="px-4 py-2 text-sm font-semibold bg-navy text-white rounded-lg hover:bg-navy/90 transition-colors disabled:opacity-50">
