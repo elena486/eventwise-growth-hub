@@ -2,19 +2,20 @@ import React, { useState } from 'react';
 import { X } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { format } from 'date-fns';
-import { TYPES } from '@/pages/SalesAssets';
+import { TYPES, ICPS, SALES_STAGES, MESSAGING_CHECKS } from '@/pages/SalesAssets';
 import MultiFileUpload from '@/components/shared/MultiFileUpload';
 
 const inputCls = 'w-full text-sm border border-ew-border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-navy/20 bg-white';
 const labelCls = 'block text-xs font-medium text-ew-body mb-1';
 
-const STATUSES = ['Good to Use', 'Needs Update', 'Editing', 'Working on It', 'Chris to Review', 'ON HOLD', 'Needs Creating'];
+const STATUSES = ['Good to Use', 'Needs Update', 'Editing', 'Working on It', 'Chris to Review', 'ON HOLD', 'Needs Creating', 'Archived'];
 
 const EMPTY = {
   title: '', type: 'Video', status: 'Good to Use',
   url: '', fileUrl: '', fileName: '',
   lastUpdated: format(new Date(), 'yyyy-MM-dd'),
-  addedBy: 'Chris', notes: '',
+  addedBy: 'Elena', notes: '',
+  icp: [], salesStage: '', messagingCheck: 'Not checked',
 };
 
 export default function AssetModal({ asset, onClose, onSaved }) {
@@ -79,7 +80,36 @@ export default function AssetModal({ asset, onClose, onSaved }) {
           </div>
 
           <div>
-            <label className={labelCls}>URL / Link <span className="text-ew-muted font-normal">(Canva, Loom, Google Docs…)</span></label>
+            <label className={labelCls}>Customer type <span className="text-ew-muted font-normal">(leave all unticked if it suits everyone)</span></label>
+            <div className="flex flex-wrap gap-3">
+              {ICPS.map(i => (
+                <label key={i} className="flex items-center gap-1.5 text-xs text-ew-body">
+                  <input type="checkbox" className="accent-[#8403C5]" checked={(form.icp || []).includes(i)}
+                    onChange={e => up('icp', e.target.checked ? [...(form.icp || []), i] : (form.icp || []).filter(x => x !== i))} />
+                  {i}
+                </label>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className={labelCls}>Sales stage</label>
+              <select className={inputCls} value={form.salesStage || ''} onChange={e => up('salesStage', e.target.value)}>
+                <option value="">—</option>
+                {SALES_STAGES.map(s => <option key={s}>{s}</option>)}
+              </select>
+            </div>
+            <div>
+              <label className={labelCls}>Messaging check</label>
+              <select className={inputCls} value={form.messagingCheck || 'Not checked'} onChange={e => up('messagingCheck', e.target.value)}>
+                {MESSAGING_CHECKS.map(s => <option key={s}>{s}</option>)}
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label className={labelCls}>URL / Link <span className="text-ew-muted font-normal">(Loom, Google Drive, website page…)</span></label>
             <input className={inputCls} value={form.url} onChange={e => up('url', e.target.value)} placeholder="https://…" />
           </div>
 
