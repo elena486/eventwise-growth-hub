@@ -208,6 +208,13 @@ export default function AssetDetailPanel({ asset, onClose, onUpdated, onEdit }) 
         {/* Body */}
         <div className="flex-1 overflow-y-auto px-6 py-5 space-y-5">
           {/* Asset details */}
+          {(asset.salesStage || (asset.icp || []).length > 0 || asset.messagingCheck) && (
+            <div className="grid grid-cols-3 gap-3 text-xs">
+              <div><p className="text-[10px] font-bold text-[#9CA3AF] uppercase tracking-[0.1em] mb-1">Sales stage</p><p className="text-[#374151]">{asset.salesStage || '—'}</p></div>
+              <div><p className="text-[10px] font-bold text-[#9CA3AF] uppercase tracking-[0.1em] mb-1">Customer type</p><p className="text-[#374151]">{(asset.icp || []).length ? asset.icp.join(', ') : 'All'}</p></div>
+              <div><p className="text-[10px] font-bold text-[#9CA3AF] uppercase tracking-[0.1em] mb-1">Messaging</p><p className="text-[#374151]">{asset.messagingCheck || 'Not checked'}</p></div>
+            </div>
+          )}
           {asset.notes && (
             <div>
               <p className="text-[10px] font-bold text-[#9CA3AF] uppercase tracking-[0.1em] mb-1.5">Notes</p>
