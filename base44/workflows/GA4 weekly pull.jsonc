@@ -1,0 +1,37 @@
+{
+  "name": "GA4 weekly pull",
+  "description": "Every Monday 07:30 UK: pulls last week's Google Analytics 4 numbers for eventwise.com into a Ga4WeeklySnapshot record, which the Monday website report reads.",
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "scheduled",
+      "schedule_mode": "recurring",
+      "cron_expression": "30 7 * * 1",
+      "timezone": "Europe/London"
+    }
+  },
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "ga4_weekly_pull",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "pull_ga4": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "ga4Weekly",
+            "args": {}
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Pull last week from GA4",
+            "description": "Saves a Ga4WeeklySnapshot"
+          }
+        }
+      }
+    ]
+  }
+}
