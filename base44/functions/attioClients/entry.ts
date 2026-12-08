@@ -56,13 +56,16 @@ async function companiesById(key, ids) {
       body: JSON.stringify({ filter: { record_id: { $in: ids } }, limit: 500 }),
     });
     for (const r of page?.data || []) map[r.id.record_id] = r;
-  } catch (_e) { /* fall through to one-by-one */ }
+  } catch (e) { console.log('companies bulk query failed', e.message); }
   // Fetch any company the bulk query missed, one call each, six at a time
   const missing = ids.filter(id => !map[id]);
   for (let i = 0; i < missing.length; i += 6) {
     const batch = missing.slice(i, i + 6);
     const results = await Promise.allSettled(batch.map(id => attio(key, `/objects/companies/records/${id}`)));
-    results.forEach(r => { if (r.status === 'fulfilled' && r.value?.data) map[r.value.data.id.record_id] = r.value.data; });
+    results.forEach(r => {
+      if (r.status === 'fulfilled' && r.value?.data) map[r.value.data.id.record_id] = r.value.data;
+      else if (r.status === 'rejected') console.log('company fetch failed', r.reason?.message);
+    });
   }
   return map;
 }
