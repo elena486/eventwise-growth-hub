@@ -42,7 +42,7 @@ export const DEFAULT_HANDBOOK = {
           id: 'timeoff', title: 'Holiday & Time Off', type: 'link',
           description: 'Time off requests and records are managed in the HR section of Operations.',
           links: [
-            { id: 1, label: 'Go to HR →', url: 'internal:hr', note: '' },
+            { id: 1, label: 'Go to Time off →', url: 'internal:leave', note: '' },
           ],
           updatedAt: '2025-01-01',
         },
@@ -345,14 +345,6 @@ export const DEFAULT_HANDBOOK = {
           content: `Website: eventwise.com — hosted on Framer. Elena owns all page edits.\nHTML marketing assets (sales deck, client deck) hosted on GitHub Pages — push to repo to update, no Framer changes needed.\nRepo: https://github.com/elena486/eventwise-assets\nPost any content changes to GA4 as annotations so traffic changes can be explained in monthly reports.`,
           updatedAt: '2025-01-01',
         },
-        {
-          id: 'qa', title: 'QA Process', type: 'link',
-          description: 'QA testing, bug tracking, and release processes — owned by Sreeja.',
-          links: [
-            { id: 1, label: 'Go to Bug Tracker →', url: 'internal:bugs', note: 'QA daily testing and releases boards currently still on Monday.com — pending migration to a dedicated QA tool. Discuss with Sreeja before cancelling Monday.' },
-          ],
-          updatedAt: '2025-01-01',
-        },
       ],
     },
     {
@@ -545,9 +537,12 @@ Status: Live ✓</p>
 };
 
 export const INTERNAL_NAV = {
-  'internal:hr': { tab: 'hr', label: 'Operations → Time Off Requests' },
-  'internal:assets': { tab: 'assets', label: 'Sales → Assets' },
-  'internal:proposal': { tab: 'proposal', label: 'Sales → Proposals' },
-  'internal:competitors': { tab: 'competitors', label: 'Operations → Competitors' },
-  'internal:bugs': { tab: 'bugs', label: 'Customer Success → Bug Tracker' },
+  'internal:hr': { tab: 'leave', label: 'Team → Time off' },
+  'internal:leave': { tab: 'leave', label: 'Team → Time off' },
+  'internal:assets': { tab: 'assets', label: 'Sales & marketing → Sales assets' },
+  'internal:proposal': { tab: 'proposal', label: 'Sales & marketing → Proposal generator' },
+  'internal:competitors': { tab: 'competitors', label: 'Sales & marketing → Competitors' },
+  'internal:bugs': { tab: 'bugs', label: 'Customer success → Issues & bugs' },
+  'internal:cs-overview': { tab: 'cs-overview', label: 'Customer success → Client overview' },
+  'internal:onboarding': { tab: 'onboarding', label: 'Customer success → Onboarding' },
 };
