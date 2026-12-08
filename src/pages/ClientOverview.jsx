@@ -134,6 +134,11 @@ export default function ClientOverview({ onNavigate }) {
           <div className="flex items-center justify-center h-48"><div className="w-6 h-6 border-2 border-[#8403C5]/20 border-t-[#8403C5] rounded-full animate-spin" /></div>
         ) : (
           <>
+            {data?.warnings?.length > 0 && (
+              <div className="mb-4 px-4 py-2.5 rounded-lg bg-[#FFFBEB] border border-[#FDE68A] text-xs text-[#A16207]">
+                Some details could not be read from Attio: {data.warnings.join(' · ')}
+              </div>
+            )}
             {/* Summary tiles double as filters */}
             <div className="grid grid-cols-2 md:grid-cols-5 gap-3 mb-5">
               {FILTERS.slice(0, 5).map(f => (
