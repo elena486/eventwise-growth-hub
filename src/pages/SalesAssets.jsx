@@ -14,7 +14,13 @@ export const STATUS_STYLES = {
   'Chris to Review':'bg-amber-50 text-amber-700',
   'ON HOLD':        'bg-gray-100 text-gray-500',
   'Needs Creating': 'bg-red-50 text-red-600',
+  'Archived':       'bg-gray-100 text-gray-400',
 };
+
+export const ICPS = ['Independent events & festivals', 'Growing operators', 'Established event businesses'];
+export const SALES_STAGES = ['Awareness', 'Discovery', 'Demo & evaluation', 'Proposal & close', 'Onboarding', 'Renewal & expansion'];
+export const MESSAGING_CHECKS = ['Not checked', 'Matches V1 messaging', 'Needs V1 update'];
+const ICP_SHORT = { 'Independent events & festivals': 'Independents', 'Growing operators': 'Growing', 'Established event businesses': 'Established' };
 
 export const TYPE_ICONS = {
   'Video':      Video,
@@ -43,7 +49,8 @@ export const TYPE_COLORS = {
 };
 
 export const TYPES = ['Video', 'One-Pager', 'Deck', 'Tool', 'Guide', 'Case Study', 'Podcast', 'Template', 'Blog', 'Other'];
-const QUICK_FILTERS = ['All', 'Good to Use', 'Needs Creating', 'Videos', 'One-Pagers', 'Decks & Presentations', 'Blogs'];
+const QUICK_FILTERS = ['All', 'Good to Use', 'Needs work', 'Videos', 'One-Pagers', 'Decks & Presentations', 'Blogs', 'Archived'];
+const NEEDS_WORK = ['Needs Update', 'Editing', 'Working on It', 'Chris to Review', 'Needs Creating'];
 
 // Monday-hosted file URLs that need re-uploading
 const isMondayFile = (url) => url && url.includes('monday.com/protected_static');
@@ -179,6 +186,14 @@ function AssetCard({ asset, onEdit, onDelete, onClick, onLinkSaved }) {
         )}
       </div>
 
+      {(asset.salesStage || (asset.icp || []).length > 0 || asset.messagingCheck === 'Needs V1 update') && (
+        <div className="flex items-center gap-1.5 flex-wrap">
+          {asset.salesStage && <span className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-[#E6ECF5] text-[#5777AB]">{asset.salesStage}</span>}
+          {(asset.icp || []).map(i => <span key={i} className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-[#F6F6FB] text-[#242450] border border-[#E4E4EE]">{ICP_SHORT[i] || i}</span>)}
+          {asset.messagingCheck === 'Needs V1 update' && <span className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-amber-50 text-amber-700">Needs V1 messaging</span>}
+        </div>
+      )}
+
       {asset.notes && (
         <p className="text-xs text-ew-body line-clamp-2">{asset.notes}</p>
       )}
@@ -240,6 +255,8 @@ export default function SalesAssets({ focusAssetId, onFocusConsumed }) {
   const [sortCol, setSortCol] = useState('type');
   const [sortDir, setSortDir] = useState('asc');
   const [detailAsset, setDetailAsset] = useState(null);
+  const [icpFilter, setIcpFilter] = useState('');
+  const [stageFilter, setStageFilter] = useState('');
 
   const handleExportCSV = () => {
     if (filtered.length === 0) {
@@ -250,6 +267,9 @@ export default function SalesAssets({ focusAssetId, onFocusConsumed }) {
       { label: 'Title',      getValue: a => safe(a.title) },
       { label: 'Type',       getValue: a => safe(a.type) },
       { label: 'Status',     getValue: a => safe(a.status) },
+      { label: 'Customer type', getValue: a => safe((a.icp || []).join('; ')) },
+      { label: 'Sales stage', getValue: a => safe(a.salesStage) },
+      { label: 'Messaging', getValue: a => safe(a.messagingCheck) },
       { label: 'URL',        getValue: a => safe(a.url || a.fileUrl) },
       { label: 'Date added', getValue: a => fmtCsvDate(a.created_date) },
       { label: 'Added by',   getValue: a => safe(a.addedBy) },
@@ -316,14 +336,19 @@ export default function SalesAssets({ focusAssetId, onFocusConsumed }) {
   // Filter logic
   const filtered = assets.filter(a => {
     const matchSearch = !search || a.title?.toLowerCase().includes(search.toLowerCase());
-    let matchFilter = true;
-    if (quickFilter === 'Good to Use') matchFilter = a.status === 'Good to Use';
-    else if (quickFilter === 'Needs Creating') matchFilter = a.status === 'Needs Creating';
+    let matchFilter = a.status !== 'Archived';
+    if (quickFilter === 'Archived') matchFilter = a.status === 'Archived';
+    else if (quickFilter === 'Good to Use') matchFilter = a.status === 'Good to Use';
+    else if (quickFilter === 'Needs work') matchFilter = NEEDS_WORK.includes(a.status);
     else if (quickFilter === 'Videos') matchFilter = a.type === 'Video';
     else if (quickFilter === 'One-Pagers') matchFilter = a.type === 'One-Pager';
     else if (quickFilter === 'Decks & Presentations') matchFilter = a.type === 'Deck';
     else if (quickFilter === 'Blogs') matchFilter = a.type === 'Blog';
-    return matchSearch && matchFilter;
+    if (quickFilter !== 'Archived' && quickFilter !== 'All' && quickFilter !== 'Needs work' && quickFilter !== 'Good to Use') matchFilter = matchFilter && a.status !== 'Archived';
+    // No customer type set means the asset suits everyone
+    const matchIcp = !icpFilter || !(a.icp || []).length || (a.icp || []).includes(icpFilter);
+    const matchStage = !stageFilter || a.salesStage === stageFilter;
+    return matchSearch && matchFilter && matchIcp && matchStage;
   });
 
   // Group by type for grid
@@ -362,7 +387,7 @@ export default function SalesAssets({ focusAssetId, onFocusConsumed }) {
       <div className="flex items-start justify-between mb-5">
         <div>
           <h1 className="text-2xl font-bold text-navy">Sales Assets</h1>
-          <p className="text-ew-muted text-sm mt-0.5">Videos, one-pagers, decks, tools and guides for outreach</p>
+          <p className="text-ew-muted text-sm mt-0.5">Videos, one-pagers, decks, tools and guides. Filter by customer type and sales stage to find the right one.</p>
         </div>
         <div className="flex items-center gap-2">
           <button onClick={handleExportCSV}
@@ -400,6 +425,14 @@ export default function SalesAssets({ focusAssetId, onFocusConsumed }) {
             </button>
           ))}
         </div>
+        <select value={icpFilter} onChange={e => setIcpFilter(e.target.value)} className="px-3 py-1.5 text-sm border border-ew-border rounded-lg bg-white text-ew-body">
+          <option value="">All customer types</option>
+          {ICPS.map(i => <option key={i} value={i}>{i}</option>)}
+        </select>
+        <select value={stageFilter} onChange={e => setStageFilter(e.target.value)} className="px-3 py-1.5 text-sm border border-ew-border rounded-lg bg-white text-ew-body">
+          <option value="">All sales stages</option>
+          {SALES_STAGES.map(s => <option key={s} value={s}>{s}</option>)}
+        </select>
         <div className="flex items-center gap-1 bg-white border border-ew-border rounded-lg p-1 ml-auto shrink-0">
           <button onClick={() => setView('grid')} className={`p-1.5 rounded-md transition-colors ${view === 'grid' ? 'bg-navy text-white' : 'text-ew-muted hover:text-navy'}`} title="Grid view">
             <LayoutGrid className="w-3.5 h-3.5" />
@@ -433,6 +466,7 @@ export default function SalesAssets({ focusAssetId, onFocusConsumed }) {
                 <Th label="Title" col="title" />
                 <Th label="Type" col="type" />
                 <Th label="Status" col="status" />
+                <Th label="Sales stage" col="salesStage" />
                 <Th label="Added by" col="addedBy" />
                 <Th label="Last updated" col="lastUpdated" />
                 <th className="px-4 py-3 text-left text-[11px] font-semibold text-ew-muted uppercase tracking-[0.12em]">Links</th>
@@ -451,6 +485,7 @@ export default function SalesAssets({ focusAssetId, onFocusConsumed }) {
                     <td className="px-4 py-3 whitespace-nowrap">
                       <span className={`text-[11px] font-semibold px-2.5 py-1 rounded-full ${STATUS_STYLES[asset.status] || 'bg-gray-100 text-gray-500'}`}>{asset.status || '—'}</span>
                     </td>
+                    <td className="px-4 py-3 text-ew-body text-xs whitespace-nowrap">{asset.salesStage || '—'}</td>
                     <td className="px-4 py-3 text-ew-body text-xs whitespace-nowrap">{asset.addedBy || '—'}</td>
                     <td className="px-4 py-3 text-ew-muted text-xs whitespace-nowrap">{fmtDate(asset.lastUpdated)}</td>
                     <td className="px-4 py-3" onClick={e => e.stopPropagation()}>
