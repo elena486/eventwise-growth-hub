@@ -4,7 +4,7 @@
  * so it never runs again. Only the pages listed here change; every other page is left as it is.
  */
 
-export const WIKI_PATCH_ID = '2026-12-restructure';
+export const WIKI_PATCH_ID = '2026-12-restructure-v2';
 const TODAY = '2026-12-08';
 
 const HQ = 'https://eventwise-hq.base44.app/AppShell';
@@ -74,8 +74,9 @@ const UPDATES = {
         { id: 10, tool: 'GitHub Pages', what: 'HTML sales asset pages (elena486/eventwise-assets)', owner: 'Elena', status: 'Active', url: 'https://github.com/elena486/eventwise-assets' },
         { id: 11, tool: 'PostHog', what: 'Product analytics (EU project) and website analytics (separate US project)', owner: 'Elena', status: 'Active', url: 'https://posthog.com' },
         { id: 12, tool: 'Google Search Console', what: 'Website search performance', owner: 'Elena', status: 'Active', url: 'https://search.google.com/search-console' },
+        { id: 24, tool: 'GA4 + Looker Studio', what: 'Website analytics and the Looker Studio dashboard. Automated weekly updates to be set up', owner: 'Elena', status: 'Active', url: 'https://analytics.google.com' },
         { id: 13, tool: 'Beehiiv', what: 'Newsletter (Eventwise Roundup); sign-ups go to the Attio Marketing list', owner: 'Elena', status: 'Active', url: 'https://beehiiv.com' },
-        { id: 14, tool: 'Buffer', what: 'LinkedIn scheduling and stats', owner: 'Elena', status: 'Active', url: 'https://buffer.com' },
+        { id: 14, tool: 'Buffer', what: 'LinkedIn scheduling and stats (free plan). Set up, not in regular use yet', owner: 'Elena', status: 'Active', url: 'https://buffer.com' },
         { id: 15, tool: 'Storylane', what: 'Interactive product demos and walkthroughs', owner: 'Chris / Martinique', status: 'Active', url: 'https://storylane.io' },
         { id: 16, tool: 'Docusign', what: 'Contract e-signatures', owner: 'Chris', status: 'Active', url: 'https://docusign.com' },
         { id: 17, tool: 'Superhuman', what: 'Email client', owner: 'Chris', status: 'Active', url: 'https://superhuman.com' },
@@ -84,7 +85,7 @@ const UPDATES = {
         { id: 20, tool: 'Figma', what: 'Cancelled', owner: '—', status: 'Cancelled', url: '' },
         { id: 21, tool: 'Zapier', what: 'Cancelled (ran on a personal account)', owner: '—', status: 'Cancelled', url: '' },
         { id: 22, tool: 'ChatGPT Team', what: 'Replaced by Claude Team', owner: '—', status: 'Cancelled', url: '' },
-        { id: 23, tool: 'Monday.com, Notion, Typeform', what: 'Cancelled earlier in 2026', owner: '—', status: 'Cancelled', url: '' },
+        { id: 23, tool: 'Monday.com, Notion, Typeform, Tally', what: 'Cancelled earlier in 2026', owner: '—', status: 'Cancelled', url: '' },
       ],
     },
   },
@@ -106,12 +107,21 @@ const UPDATES = {
         </ul>
         <p>⏰ Elena is based in South Africa (SAST, UTC+2); the rest of the team is UK-based. Allow for the time difference when booking calls.</p>`),
     },
+    contacts: {
+      replaceText: [['Target for Festival Congress 2027 sponsorship + Finance Roundtable.', 'Association of Independent Festivals.']],
+    },
     timeoff: {
       description: 'Log time off and check who is out in Team › Time off.',
       links: [{ id: 1, label: 'Go to Time off →', url: 'internal:leave', note: '' }],
     },
   },
   'hr-people': {
+    'important-contacts': {
+      replaceText: [
+        ['<strong>Websites:</strong> Justice Annan — justide14@gmail.com<br/>', '<strong>Website (eventwise.com):</strong> Elena Brouckaert — elena@eventwise.com<br/>'],
+        ['<strong>Websites:</strong> Justice Annan — justide14@gmail.com', '<strong>Website (eventwise.com):</strong> Elena Brouckaert — elena@eventwise.com'],
+      ],
+    },
     'employee-handbook': {
       replaceText: [
         ['Statutory Sick Pay (SSP) if off for 4+ days in a row.', 'Statutory Sick Pay (SSP) from the first full day of sickness absence (since 6 April 2026).'],
@@ -187,8 +197,7 @@ const UPDATES = {
         <li><strong>Established event businesses with finance teams</strong> — Software only</li>
         </ol>
         <h2>Lead qualification</h2>
-        <p>Company details are captured in Attio at discovery: events per year, turnover band, finance team size, accounting platform, ticket agents, payment platforms and next event date.</p>
-        <p><em>Earlier MQL to SQL handover process (2025): <a href="https://docs.google.com/document/d/1iJhGgr99kq-g67Vx6CfdMf56P0jH3daU7sPRD3JxjOg/edit">Google Doc</a>. Due for an update.</em></p>`),
+        <p>Company details are captured in Attio at discovery: events per year, turnover band, finance team size, accounting platform, ticket agents, payment platforms and next event date.</p>`),
     },
     'sales-assets': {
       description: 'All sales collateral (videos, one-pagers, decks, tools, blogs) lives in Sales & marketing › Sales assets, filtered by customer type and sales stage.',
@@ -220,10 +229,6 @@ const UPDATES = {
         <li>If something in Attio needs fixing, tag George in Slack.</li>
         </ul>`),
     },
-    'health-guide': {
-      description: 'Client health is recorded in Attio (Excellent, Good, Fair, Risk) and shows on the Client overview. The written guide on what to do at each level is still to be written.',
-      links: [{ id: 1, label: 'Open Client overview →', url: 'internal:cs-overview', note: 'Health guide to be added here once written.' }],
-    },
     'onboarding-process': {
       richContent: html(`
         <p>Each new client's checklist is in <strong>Customer success › Onboarding</strong>. The onboarding stage itself is updated in Attio.</p>
@@ -246,7 +251,8 @@ const UPDATES = {
         <li><strong>Positioning:</strong> messaging and positioning V1 is approved. Use the Eventwise messaging and positioning skill in Claude for anything customer-facing.</li>
         <li><strong>Website:</strong> eventwise.com on Framer. Forms and Cal.com bookings go into Attio.</li>
         <li><strong>Weekly website report:</strong> posted to #marketing-hq every Monday, with a dashboard of visitors, sources and leads.</li>
-        <li><strong>LinkedIn:</strong> posts for the company page and Chris are scheduled in Buffer.</li>
+        <li><strong>LinkedIn:</strong> Buffer is set up for scheduling posts for the company page and Chris. Posting is occasional for now (a few year-end posts in December), not a regular schedule.</li>
+        <li><strong>Google Analytics:</strong> GA4 and the Looker Studio dashboard. Automated weekly updates are still to be set up.</li>
         <li><strong>Newsletter:</strong> Eventwise Roundup on Beehiiv. New sign-ups are added to the Attio Marketing list automatically.</li>
         <li><strong>Lead magnets:</strong> the health checks and calculators on the website, listed in Sales assets as type "Tool".</li>
         <li><strong>Demand generation:</strong> the plan is built on the messaging house and owned by Elena.</li>
@@ -416,6 +422,9 @@ const NEW_PAGES = [
 
 const DELETE_PAGES = [
   { sectionId: 'operations', pageId: 'qa' }, // duplicate of Product & QA › QA Process, pointed at Monday.com
+  { sectionId: 'cs', pageId: 'health-guide' }, // health is kept in Attio; no separate guide needed
+  { sectionId: 'marketing', pageId: 'aif' }, // no longer pursued
+  { sectionId: 'marketing', pageId: 'survey' }, // research survey dropped
 ];
 
 // ── Apply ──────────────────────────────────────────────────────────────────
