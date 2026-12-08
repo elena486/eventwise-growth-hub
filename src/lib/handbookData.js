@@ -269,15 +269,7 @@ export const DEFAULT_HANDBOOK = {
           content: `All active clients are tracked in the Customer Success tab — Martinique is primary owner.\n\nKey processes:\n- New clients go through a 9-step onboarding checklist tracked per client in the Onboarding view\n- Health scores reviewed monthly — Red accounts flagged immediately\n- Renewal dates auto-flagged 60 days in advance\n- "No Reply" button available on client records to log unanswered outreach — explains to Chris why health scores may not be improving`,
           updatedAt: '2025-01-01',
         },
-        {
-          id: 'health-guide', title: 'Health Scoring Guide', type: 'link',
-          description: "Martinique's communication strategy and health score action guide — what to do when each score is low.",
-          links: [
-            { id: 1, label: 'Open Health Scoring Guide →', url: '', note: "Upload Martinique's CS communication strategy PDF here once available." },
-          ],
-          updatedAt: '2025-01-01',
-        },
-        {
+{
           id: 'onboarding-process', title: 'Onboarding Process', type: 'content',
           description: '',
           content: `Standard onboarding has 4 phases:\n\nPhase 1 — Foundation: Kick-off call, budget processes mapped, approval workflows mapped, account categories configured, account set up reviewed and signed off.\n\nPhase 2 — Configuration: Xero connected, ticket sellers connected, first budget uploaded, integrations tested.\n\nPhase 3 — Enablement: Team roles mapped to Eventwise, training programme built, live training session completed, post-training drop-in done.\n\nPhase 4 — Launch: Final system checks, go-live confirmed, dedicated support call booked, monthly check-in scheduled.`,
@@ -316,19 +308,7 @@ export const DEFAULT_HANDBOOK = {
           ],
           updatedAt: '2025-01-01',
         },
-        {
-          id: 'aif', title: 'AIF / Festival Congress', type: 'content',
-          description: '',
-          content: `Target: Sponsor the morning coffee slot at Festival Congress 2027 and host a Finance Roundtable session.\nKey contact: John Rostron, CEO of AIF (john@aiforg.com).\nStatus: Proposal in development. Elena managing outreach.`,
-          updatedAt: '2025-01-01',
-        },
-        {
-          id: 'survey', title: 'Industry Research Survey', type: 'content',
-          description: '',
-          content: `"The State of Event Finance in the UK 2026" — industry research survey planned as a lead magnet and PR asset.\nStatus: In planning. Add survey link here when live.`,
-          updatedAt: '2025-01-01',
-        },
-      ],
+],
     },
     {
       id: 'operations', label: '⚙️ Operations', expanded: false,
