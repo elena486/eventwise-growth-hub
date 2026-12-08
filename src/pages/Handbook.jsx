@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { base44 } from '@/api/base44Client';
 import { addRecentlyViewed } from '@/utils/recentlyViewed';
 import { DEFAULT_HANDBOOK } from '@/lib/handbookData';
+import { applyWikiPatch } from '@/lib/wikiPatch2026_12';
 import HandbookSidebar from '@/components/handbook/HandbookSidebar';
 import HandbookContentPage from '@/components/handbook/HandbookContentPage';
 import HandbookLinkPage from '@/components/handbook/HandbookLinkPage';
@@ -100,7 +101,7 @@ export default function Handbook({ onNavigate, focusWikiPage, onFocusConsumed })
             parsed = JSON.parse(record.data);
           }
           if (parsed?.sections) {
-            const merged = mergeDefaults(parsed);
+            const merged = applyWikiPatch(mergeDefaults(parsed));
             setHb(merged);
             // If we merged new sections, persist the update
             if (merged !== parsed) persist(merged, record);
