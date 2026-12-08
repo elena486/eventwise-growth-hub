@@ -168,6 +168,7 @@ const UPDATES = {
     'sales-process': {
       type: 'content',
       description: 'How a lead becomes a customer: Attio, the Winning by Design bowtie, SPICED for discovery and MEDDIC for forecasting.',
+      links: [],
       richContent: html(`
         <h2>The process</h2>
         <p>We follow the Winning by Design <strong>bowtie</strong>: marketing and outbound create interest, sales turns it into a customer, and customer success grows and renews the account.</p>
@@ -185,6 +186,7 @@ const UPDATES = {
     icp: {
       type: 'content',
       description: 'Who we sell to and how a lead becomes sales-ready.',
+      links: [],
       richContent: html(`
         <h2>Market</h2>
         <p>Live events businesses in the UK and Ireland (core market) and the rest of Europe.</p>
