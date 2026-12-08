@@ -280,7 +280,11 @@ const UPDATES = {
       richContent: '<p>Internal knowledge base for the Eventwise platform: how it works, how it is tested and where documentation lives. Product direction is owned by Chris; the platform is built by Synergy Tech; George runs automated platform testing. Feature guides, screenshots and walkthroughs are in the Eventwise Product Library on Google Drive.</p>',
     },
     'pqa-qa-process': {
+      description: 'How platform testing works at Eventwise: responsibilities and standards.',
       replaceText: [
+        ['The Bug Tracker in Customer success', 'The issues log in Customer success'],
+        ['The Bug Tracker in Customer Success &gt; Bug Tracker', 'The issues log in Customer success › Issues &amp; bugs'],
+        ['closing the bug record in the Bug Tracker', 'closing the issue in Issues &amp; bugs'],
         ['QA is owned by Sreeja.', 'Platform testing is run by George (automated testing), with Chris signing off releases.'],
         ['Sreeja tests before it goes live', 'George tests before it goes live'],
         ['Sreeja verifies the fix', 'George verifies the fix'],
@@ -425,7 +429,8 @@ export function applyWikiPatch(hb) {
       if (!u) return page;
       const { replaceText, linkNotes, ...fields } = u;
       let next = { ...page, ...fields, updatedAt: TODAY };
-      if (fields.richContent && !fields.content) next.content = page.content || '';
+      // The rich text is what the page shows; clear the old plain text so search doesn't find outdated wording
+      if (fields.richContent && !fields.content) next.content = '';
       if (replaceText) {
         for (const [from, to] of replaceText) {
           if (next.content) next.content = next.content.split(from).join(to);
