@@ -1,12 +1,80 @@
 {
   "name": "SalesAsset",
-  "type": "object",
   "properties": {
+    "addedBy": {
+      "type": "string"
+    },
+    "emailExamples": {
+      "description": "JSON array of email example objects: [{id, label, subject, body}]",
+      "type": "string"
+    },
+    "fileName": {
+      "description": "Original file name for display",
+      "type": "string"
+    },
+    "fileUrl": {
+      "description": "Uploaded file URL (PDFs and attachments)",
+      "type": "string"
+    },
+    "icp": {
+      "description": "Which customer types the asset suits. Empty = all.",
+      "items": {
+        "enum": [
+          "Independent events & festivals",
+          "Growing operators",
+          "Established event businesses"
+        ],
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "lastUpdated": {
+      "format": "date",
+      "type": "string"
+    },
+    "messagingCheck": {
+      "default": "Not checked",
+      "description": "Whether the asset matches the approved V1 messaging and positioning",
+      "enum": [
+        "Not checked",
+        "Matches V1 messaging",
+        "Needs V1 update"
+      ],
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "salesStage": {
+      "description": "Where in the sales process the asset is used",
+      "enum": [
+        "Awareness",
+        "Discovery",
+        "Demo & evaluation",
+        "Proposal & close",
+        "Onboarding",
+        "Renewal & expansion"
+      ],
+      "type": "string"
+    },
+    "status": {
+      "default": "Good to Use",
+      "enum": [
+        "Good to Use",
+        "Needs Update",
+        "Editing",
+        "Working on It",
+        "Chris to Review",
+        "ON HOLD",
+        "Needs Creating",
+        "Archived"
+      ],
+      "type": "string"
+    },
     "title": {
       "type": "string"
     },
     "type": {
-      "type": "string",
       "enum": [
         "Video",
         "One-Pager",
@@ -18,49 +86,16 @@
         "Template",
         "Blog",
         "Other"
-      ]
-    },
-    "status": {
-      "type": "string",
-      "enum": [
-        "Good to Use",
-        "Needs Update",
-        "Editing",
-        "Working on It",
-        "Chris to Review",
-        "ON HOLD",
-        "Needs Creating"
       ],
-      "default": "Good to Use"
+      "type": "string"
     },
     "url": {
-      "type": "string",
-      "description": "External link \u2014 Canva, Loom, Google Docs, etc."
-    },
-    "fileUrl": {
-      "type": "string",
-      "description": "Uploaded file URL (PDFs and attachments)"
-    },
-    "fileName": {
-      "type": "string",
-      "description": "Original file name for display"
-    },
-    "lastUpdated": {
-      "type": "string",
-      "format": "date"
-    },
-    "addedBy": {
+      "description": "External link \u2014 Loom, Google Docs, website page, etc.",
       "type": "string"
-    },
-    "notes": {
-      "type": "string"
-    },
-    "emailExamples": {
-      "type": "string",
-      "description": "JSON array of email example objects: [{id, label, subject, body}]"
     }
   },
   "required": [
     "title"
-  ]
+  ],
+  "type": "object"
 }
