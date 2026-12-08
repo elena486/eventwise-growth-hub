@@ -56,13 +56,13 @@ async function companiesById(key, ids) {
       body: JSON.stringify({ filter: { record_id: { $in: ids } }, limit: 500 }),
     });
     for (const r of page?.data || []) map[r.id.record_id] = r;
-  } catch (_e) {
-    // Fall back to one call per company, six at a time
-    for (let i = 0; i < ids.length; i += 6) {
-      const batch = ids.slice(i, i + 6);
-      const results = await Promise.allSettled(batch.map(id => attio(key, `/objects/companies/records/${id}`)));
-      results.forEach(r => { if (r.status === 'fulfilled' && r.value?.data) map[r.value.data.id.record_id] = r.value.data; });
-    }
+  } catch (_e) { /* fall through to one-by-one */ }
+  // Fetch any company the bulk query missed, one call each, six at a time
+  const missing = ids.filter(id => !map[id]);
+  for (let i = 0; i < missing.length; i += 6) {
+    const batch = missing.slice(i, i + 6);
+    const results = await Promise.allSettled(batch.map(id => attio(key, `/objects/companies/records/${id}`)));
+    results.forEach(r => { if (r.status === 'fulfilled' && r.value?.data) map[r.value.data.id.record_id] = r.value.data; });
   }
   return map;
 }
@@ -78,7 +78,7 @@ export default async function (req) {
 
     const [self, members, tracker, cs] = await Promise.all([
       attio(key, '/self').catch(() => null),
-      attio(key, '/workspace_members').catch(() => ({ data: [] })),
+      attio(key, '/workspace_members').catch((e) => ({ data: [], error: e.message })),
       listEntries(key, TRACKER_LIST),
       listEntries(key, CS_LIST).catch(() => []),
     ]);
@@ -133,7 +133,12 @@ export default async function (req) {
       };
     }).sort((a, b) => a.name.localeCompare(b.name));
 
-    return Response.json({ fetchedAt: new Date().toISOString(), clients });
+    const warnings = [];
+    if (members?.error) warnings.push(`Owners: ${members.error}`);
+    if (Object.keys(companies).length < Object.keys(byCompany).length) warnings.push(`Company names: found ${Object.keys(companies).length} of ${Object.keys(byCompany).length}`);
+    if (warnings.length) console.log('attioClients warnings', warnings);
+
+    return Response.json({ fetchedAt: new Date().toISOString(), clients, warnings });
   } catch (error) {
     const status = error?.status === 401 || error?.status === 403 ? 502 : 500;
     return Response.json({ error: error.message }, { status });
