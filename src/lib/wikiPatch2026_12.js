@@ -60,6 +60,7 @@ const UPDATES = {
     },
     techstack: {
       description: 'Every tool we pay for or rely on, what it is for and who owns it. Updated December 2026 after the move to Attio.',
+      content: '',
       tools: [
         { id: 1, tool: 'Attio', what: 'CRM and source of truth for companies, people, deals, clients, renewals and notes', owner: 'George (data) / Elena', status: 'Active', url: 'https://app.attio.com' },
         { id: 2, tool: 'Eventwise HQ (Base44)', what: 'This hub: to-dos, time tracking, time off, sales assets, client overview (live from Attio), onboarding checklists, issues and bugs, wiki', owner: 'Elena', status: 'Active', url: HQ },
@@ -285,6 +286,8 @@ const UPDATES = {
         ['The Bug Tracker in Customer success', 'The issues log in Customer success'],
         ['The Bug Tracker in Customer Success &gt; Bug Tracker', 'The issues log in Customer success › Issues &amp; bugs'],
         ['closing the bug record in the Bug Tracker', 'closing the issue in Issues &amp; bugs'],
+        ['The Bug Tracker in Customer Success > Bug Tracker', 'The issues log in Customer success › Issues & bugs'],
+        ['CS > Bug Tracker', 'Customer success › Issues & bugs'],
         ['QA is owned by Sreeja.', 'Platform testing is run by George (automated testing), with Chris signing off releases.'],
         ['Sreeja tests before it goes live', 'George tests before it goes live'],
         ['Sreeja verifies the fix', 'George verifies the fix'],
